@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <rect width="400" height="460" rx="20" fill="#EFF6FF"/>
+  <circle cx="200" cy="155" r="72" fill="#1D4ED8" opacity="0.12"/>
+  <circle cx="200" cy="155" r="56" fill="#FDBA74"/>
+  <!-- Peci / formal cap -->
+  <path d="M148 135 C152 102 248 102 252 135 Z" fill="#1E293B"/>
+  <!-- Suit -->
+  <path d="M90 420 C90 305 140 265 200 265 C260 265 310 305 310 420 Z" fill="#1E3A8A"/>
+  <polygon points="200,265 170,340 200,375 230,340" fill="#FFFFFF"/>
+  <polygon points="200,285 190,345 200,365 210,345" fill="#DC2626"/>
+  <rect x="65" y="395" width="270" height="40" rx="10" fill="#0F172A"/>
+  <text x="200" y="420" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="bold">Kepala Sekolah SDN Sungapan</text>
+</svg>

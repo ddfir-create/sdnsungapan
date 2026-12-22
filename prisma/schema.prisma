@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+}
+
+model SchoolProfileSetting {
+  id                     String   @id @default("main")
+  name                   String
+  shortName              String
+  npsn                   String
+  nss                    String
+  status                 String
+  accreditation          String
+  skPendirian            String   @default("2568/82/1981")
+  tglPendirian           String   @default("1979-01-01")
+  skAkreditasi           String   @default("02.00/533/BAP-SM/XI/2010")
+  tglAkreditasi          String   @default("09-11-2010")
+  curriculum             String
+  address                String
+  village                String
+  district               String
+  regency                String
+  province               String
+  postalCode             String
+  phone                  String
+  email                  String
+  website                String
+  operationalHours       String
+  motto                  String
+  tagline                String
+  vision                 String
+  missionsJson           String
+  historyJson            String
+  principalName          String
+  principalNip           String
+  principalTitle         String
+  greetingTitle          String
+  greetingParagraphsJson String
+  principalPhotoUrl      String
+  updatedAt              DateTime @updatedAt
+}
+
+model NewsPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  contentJson String
+  category    String
+  publishedAt String
+  author      String
+  imageUrl    String
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AnnouncementPost {
+  id        String   @id @default(cuid())
+  title     String
+  date      String
+  category  String
+  summary   String
+  urgent    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AgendaItem {
+  id          String   @id @default(cuid())
+  title       String
+  date        String
+  dayNumber   String
+  monthShort  String
+  time        String
+  location    String
+  category    String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model StaffMemberRecord {
+  id             String   @id @default(cuid())
+  name           String
+  nip            String
+  position       String
+  subjectOrClass String
+  education      String
+  category       String   @default("guru")
+  photoUrl       String   @default("/images/staff-avatar.svg")
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model GalleryItemRecord {
+  id           String   @id @default(cuid())
+  title        String
+  category     String
+  type         String   @default("foto")
+  date         String
+  thumbnailUrl String
+  videoUrl     String?
+  description  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model DownloadItemRecord {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  fileSize    String
+  fileFormat  String
+  updatedAt   String
+  fileUrl     String
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model ClassSummaryRecord {
+  id        String   @id @default(cuid())
+  grade     String   @unique
+  rombel    Int
+  male      Int
+  female    Int
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model PpdbRegistration {
+  id                 String   @id @default(cuid())
+  registrationNumber String   @unique
+  pathway            String
+  studentName        String
+  nik                String
+  birthPlace         String
+  birthDate          String
+  gender             String
+  religion           String
+  previousSchool     String   @default("-")
+  address            String
+  rtRw               String
+  village            String
+  district           String
+  fatherName         String
+  motherName         String
+  parentOccupation   String
+  parentPhone        String
+  status             String   @default("Menunggu Verifikasi")
+  notes              String   @default("")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model LearningResource {
+  id           String   @id @default(cuid())
+  title        String
+  type         String   @default("video")
+  category     String   @default("Pelajaran")
+  grade        String   @default("Semua Kelas")
+  subject      String   @default("Umum")
+  url          String
+  thumbnailUrl String   @default("")
+  description  String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
