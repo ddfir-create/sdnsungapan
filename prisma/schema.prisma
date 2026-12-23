@@ -50,6 +50,8 @@ model SchoolProfileSetting {
   greetingTitle          String
   greetingParagraphsJson String
   principalPhotoUrl      String
+  heroImage1             String   @default("/images/hero-school.svg")
+  heroImage2             String   @default("/images/hero-learning.svg")
   updatedAt              DateTime @updatedAt
 }
 

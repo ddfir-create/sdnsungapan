@@ -84,6 +84,8 @@ export async function getSchoolProfile(): Promise<SchoolProfile> {
         ),
         photoUrl: row.principalPhotoUrl,
       },
+      heroImage1: row.heroImage1,
+      heroImage2: row.heroImage2,
       socialMedia: schoolProfileData.socialMedia,
     };
   } catch {
@@ -92,7 +94,24 @@ export async function getSchoolProfile(): Promise<SchoolProfile> {
 }
 
 export async function getHeroSlides(): Promise<HeroSlide[]> {
-  return heroSlidesData;
+  try {
+    const row = await prisma.schoolProfileSetting.findUnique({
+      where: { id: "main" },
+      select: { heroImage1: true, heroImage2: true },
+    });
+    if (!row) return heroSlidesData;
+    return heroSlidesData.map((slide, idx) => ({
+      ...slide,
+      imageUrl:
+        idx === 0
+          ? row.heroImage1 || slide.imageUrl
+          : idx === 1
+            ? row.heroImage2 || slide.imageUrl
+            : slide.imageUrl,
+    }));
+  } catch {
+    return heroSlidesData;
+  }
 }
 
 export async function getQuickServices(): Promise<QuickService[]> {

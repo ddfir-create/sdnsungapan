@@ -182,6 +182,8 @@ export function AdminDashboard({
     principalTitle: initialProfile.principal.title,
     greetingTitle: initialProfile.principal.greetingTitle,
     greetingText: initialProfile.principal.greetingParagraphs.join("\n\n"),
+    heroImage1: initialProfile.heroImage1 ?? "/images/hero-school.svg",
+    heroImage2: initialProfile.heroImage2 ?? "/images/hero-learning.svg",
   });
 
   const [saving, setSaving] = useState(false);
@@ -1359,6 +1361,36 @@ export function AdminDashboard({
                     })
                   }
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="border-t border-slate-200 pt-5">
+              <h3 className="mb-3 text-sm font-extrabold text-slate-900">
+                Gambar Hero / Banner Beranda
+              </h3>
+              <div className="grid gap-6 sm:grid-cols-2">
+                <ImageUploadField
+                  label="Gambar Hero Slide 1 (Utama)"
+                  value={profileForm.heroImage1}
+                  onChange={(url) =>
+                    setProfileForm({ ...profileForm, heroImage1: url })
+                  }
+                  presets={[
+                    { label: "Gedung Sekolah (Bawaan)", value: "/images/hero-school.svg" },
+                    { label: "Kegiatan Belajar (Bawaan)", value: "/images/hero-learning.svg" },
+                  ]}
+                />
+                <ImageUploadField
+                  label="Gambar Hero Slide 2"
+                  value={profileForm.heroImage2}
+                  onChange={(url) =>
+                    setProfileForm({ ...profileForm, heroImage2: url })
+                  }
+                  presets={[
+                    { label: "Kegiatan Belajar (Bawaan)", value: "/images/hero-learning.svg" },
+                    { label: "Gedung Sekolah (Bawaan)", value: "/images/hero-school.svg" },
+                  ]}
                 />
               </div>
             </div>

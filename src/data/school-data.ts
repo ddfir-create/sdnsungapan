@@ -61,6 +61,8 @@ export const schoolProfileData: SchoolProfile = {
     ],
     photoUrl: "/images/kepala-sekolah.svg",
   },
+  heroImage1: "/images/hero-school.svg",
+  heroImage2: "/images/hero-learning.svg",
   socialMedia: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",

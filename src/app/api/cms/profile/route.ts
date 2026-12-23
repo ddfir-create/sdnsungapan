@@ -45,6 +45,8 @@ export async function PUT(request: Request) {
       principalTitle: string;
       greetingTitle: string;
       greetingParagraphs: string[];
+      heroImage1?: string;
+      heroImage2?: string;
     };
 
     const updated = await prisma.schoolProfileSetting.update({
@@ -78,6 +80,8 @@ export async function PUT(request: Request) {
         principalTitle: body.principalTitle,
         greetingTitle: body.greetingTitle,
         greetingParagraphsJson: JSON.stringify(body.greetingParagraphs ?? []),
+        ...(body.heroImage1 ? { heroImage1: body.heroImage1 } : {}),
+        ...(body.heroImage2 ? { heroImage2: body.heroImage2 } : {}),
       },
     });
 

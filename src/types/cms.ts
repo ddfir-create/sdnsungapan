@@ -37,6 +37,8 @@ export interface SchoolProfile {
   missions: string[];
   history: string[];
   principal: PrincipalInfo;
+  heroImage1: string;
+  heroImage2: string;
   socialMedia: {
     instagram?: string;
     facebook?: string;
