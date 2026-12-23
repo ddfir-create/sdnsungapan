@@ -155,7 +155,7 @@ export function Footer({ profile }: FooterProps) {
           <p>
             © 2026 {profile.name}. Seluruh hak cipta dilindungi.
           </p>
-          <p>Arsitektur Portal Sekolah Dasar • Siap Integrasi CMS</p>
+          <p>Web Developer: D. Firmansyah</p>
         </div>
       </div>
     </footer>
