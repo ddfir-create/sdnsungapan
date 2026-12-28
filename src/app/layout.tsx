@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DemoTimerBanner } from "@/components/DemoTimerBanner";
+import { isDemoMode } from "@/lib/app-mode";
 import { getSchoolProfile } from "@/lib/cms";
 
 export const metadata: Metadata = {
@@ -26,6 +28,7 @@ export default async function RootLayout({
         <Navbar profile={profile} />
         <main className="flex-1">{children}</main>
         <Footer profile={profile} />
+        {isDemoMode && <DemoTimerBanner />}
       </body>
     </html>
   );

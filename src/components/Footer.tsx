@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { SchoolProfile } from "@/types/cms";
+import { VisitorStatsWidget } from "@/components/VisitorStatsWidget";
 
 interface FooterProps {
   profile: SchoolProfile;
@@ -151,11 +152,21 @@ export function Footer({ profile }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <VisitorStatsWidget />
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
             © 2026 {profile.name}. Seluruh hak cipta dilindungi.
           </p>
-          <p>Web Developer: D. Firmansyah</p>
+          <p>
+            Web Developer:{" "}
+            <Link
+              href="/developer"
+              className="text-slate-300 underline decoration-slate-600 underline-offset-4 transition hover:text-amber-300 hover:decoration-amber-300"
+            >
+              D. Firmansyah
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
